@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery Example</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    .hidden { display: none; }
+    .active { background-color: yellow; }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h1>jQuery to Vanilla JS Example</h1>
+    
+    <form id="user-form">
+      <input type="text" id="username" placeholder="Enter username">
+      <input type="email" id="email" placeholder="Enter email">
+      <button type="submit">Submit</button>
+    </form>
+    
+    <div id="result" class="hidden"></div>
+    
+    <ul id="items">
+      <li>Item 1</li>
+      <li>Item 2</li>
+      <li>Item 3</li>
+    </ul>
+    
+    <button id="toggle-btn">Toggle Items</button>
+    <button id="add-item">Add Item</button>
+  </div>
+
+  <script>
+    // Document ready
+    $(document).ready(function() {
+      console.log('Page loaded');
+      
+      // Form submission
+      $('#user-form').submit(function(e) {
+        e.preventDefault();
+        
+        var username = $('#username').val();
+        var email = $('#email').val();
+        
+        // Validate inputs
+        if (!username || !email) {
+          alert('Please fill in all fields');
+          return;
+        }
+        
+        // Display result
+        $('#result')
+          .removeClass('hidden')
+          .html('<p>Welcome, ' + username + '!</p>')
+          .addClass('active');
+        
+        // Clear form
+        $('#username').val('');
+        $('#email').val('');
+      });
+      
+      // Toggle items visibility
+      $('#toggle-btn').on('click', function() {
+        $('#items').toggle();
+        $(this).text($('#items').is(':visible') ? 'Hide Items' : 'Show Items');
+      });
+      
+      // Add new item
+      $('#add-item').click(function() {
+        var itemCount = $('#items li').length + 1;
+        var newItem = $('<li>').text('Item ' + itemCount);
+        $('#items').append(newItem);
+      });
+      
+      // Click handler for list items
+      $('#items').on('click', 'li', function() {
+        $(this).toggleClass('active');
+      });
+      
+      // Hover effect
+      $('#items li').hover(
+        function() {
+          $(this).css('font-weight', 'bold');
+        },
+        function() {
+          $(this).css('font-weight', 'normal');
+        }
+      );
+      
+      // Static jQuery method
+      var data = { name: 'John', age: 30 };
+      var extended = $.extend({}, data, { city: 'New York' });
+      console.log(extended);
+      
+      // Each iteration
+      $('#items li').each(function(index) {
+        console.log('Item ' + index + ': ' + $(this).text());
+      });
+    });
+  </script>
+</body>
+</html>
